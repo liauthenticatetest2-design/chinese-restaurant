@@ -392,13 +392,26 @@ a { color: inherit; }
 }
 
 .cuisine-card {
+  width: 100%;
   height: 290px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 22px;
+  border: 2px solid transparent;
   border-radius: 8px;
   color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.cuisine-card:hover { transform: translateY(-3px); }
+.cuisine-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.cuisine-card.is-active {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
 }
 
 .cuisine-card p {
@@ -424,6 +437,43 @@ a { color: inherit; }
 .chinese { background: #dfbaa0; }
 .indian { background: #eacb82; }
 .italian { background: #b9cbb1; }
+
+.cuisine-panels { margin-top: 24px; }
+.cuisine-panel {
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(15, 42, 27, 0.24);
+}
+.cuisine-empty {
+  margin: 0;
+  padding: 34px 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  color: #dce5d5;
+  text-align: center;
+  font-size: 14px;
+}
+.cuisine-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.cuisine-photo-item { min-width: 0; margin: 0; }
+.cuisine-photo-frame {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.cuisine-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+.cuisine-photo-item:hover .cuisine-photo { transform: scale(1.035); }
 
 .quote-strip {
   margin-top: 28px;
@@ -575,6 +625,57 @@ a { color: inherit; }
 .access-info dt { color: #7d8977; font-size: 12px; font-weight: 800; }
 .access-info dd { margin: 4px 0 0; font-size: 14px; }
 
+.gallery-section { background: var(--cream); }
+.gallery-heading { margin-bottom: 42px; }
+.gallery-heading > p { color: #60705f; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.gallery-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 48px 24px;
+  border: 1px dashed rgba(36, 55, 42, 0.3);
+  border-radius: 8px;
+  color: #60705f;
+  text-align: center;
+}
+.gallery-item {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.gallery-image-frame {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e6e3d6;
+}
+.gallery-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+.gallery-item:hover .gallery-photo { transform: scale(1.035); }
+.gallery-item figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px 0;
+  color: var(--ink);
+  font-family: Georgia, "Yu Mincho", serif;
+  font-size: 13px;
+}
+.gallery-item figcaption span { color: #84917e; font-size: 11px; }
+
 .site-footer { background: var(--green-dark); color: #fff; }
 .footer-inner {
   min-height: 160px;
@@ -630,10 +731,12 @@ a { color: inherit; }
   .values { gap: 10px; }
   .cuisine-grid { grid-template-columns: repeat(2, 1fr); }
   .cuisine-card { height: 220px; }
+  .cuisine-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .event-layout { grid-template-columns: 58% 42%; }
   .event-card { padding: 38px; }
   .event-note { padding-left: 38px; }
   .access-layout { grid-template-columns: 55% 45%; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 }
 
 @media (max-width: 680px) {
@@ -674,6 +777,8 @@ a { color: inherit; }
   .section-heading { align-items: start; flex-direction: column; gap: 18px; }
   .cuisine-grid { grid-template-columns: 1fr 1fr; }
   .cuisine-card { height: 190px; }
+  .cuisine-panel { padding: 14px; }
+  .cuisine-photo-grid { grid-template-columns: 1fr; }
   .event-card { padding: 32px 24px; }
   .event-card h2 { font-size: 36px; }
   .event-details div { grid-template-columns: 74px 1fr; }
@@ -682,5 +787,6 @@ a { color: inherit; }
   .access-layout { min-height: 0; }
   .map-card { height: 300px; }
   .access-info { padding: 32px 24px; }
+  .gallery-grid { grid-template-columns: 1fr; }
   .footer-inner { min-height: 180px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; }
 }
